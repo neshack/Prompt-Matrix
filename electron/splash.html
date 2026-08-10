@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prompt Matrix PRO</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700&family=JetBrains+Mono:wght@600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-app-region: drag;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      background: #282c34; /* Atom One Dark Background */
+      color: #abb2bf;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid #353b45;
+      border-radius: 24px;
+      position: relative;
+    }
+
+    /* Xbox Green Ambient Glow */
+    .ambient-glow {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(16, 124, 16, 0.4) 0%, rgba(0, 215, 87, 0.2) 50%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      filter: blur(45px);
+      pointer-events: none;
+      animation: pulseGlow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.5; }
+      100% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; }
+    }
+
+    .container {
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+
+    /* Xbox Green Logo Box with Black Details */
+    .logo-box {
+      width: 76px;
+      height: 76px;
+      background: linear-gradient(135deg, #107C10 0%, #00D757 100%);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 35px rgba(16, 124, 16, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      animation: floatLogo 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatLogo {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-8px); }
+    }
+
+    .logo-box svg {
+      width: 38px;
+      height: 38px;
+      color: #000000; /* Xbox black details */
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    /* Title Group */
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .app-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #FFFFFF;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 12px;
+      background: rgba(16, 124, 16, 0.2);
+      border: 1px solid rgba(0, 215, 87, 0.4);
+      border-radius: 99px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #00D757;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Progress Box */
+    .progress-box {
+      width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: #1e2227;
+      border-radius: 99px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #107C10 0%, #00D757 100%);
+      border-radius: 99px;
+      box-shadow: 0 0 14px rgba(0, 215, 87, 0.9);
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .status-text {
+      font-size: 11px;
+      color: #abb2bf;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      height: 16px;
+    }
+
+    /* Footer Copyright */
+    .footer-text {
+      position: absolute;
+      bottom: 16px;
+      font-size: 10px;
+      color: #5c6370;
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow"></div>
+
+  <div class="container">
+    <div class="logo-box">
+      <!-- Xbox Green Icon with Black Accent Details -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="4 17 10 11 4 5"></polyline>
+        <line x1="12" y1="19" x2="20" y2="19"></line>
+      </svg>
+    </div>
+
+    <div class="title-group">
+      <h1 class="app-name">Prompt Matrix</h1>
+      <span class="badge">PRO EDITION • ATOM DARK</span>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="status-text" id="statusText">Iniciando Motor Prompt Matrix...</span>
+    </div>
+  </div>
+
+  <div class="footer-text">
+    © 2026 Prompt Matrix PRO • Encriptado con AES-256
+  </div>
+
+  <script>
+    const fill = document.getElementById('progressFill');
+    const status = document.getElementById('statusText');
+
+    const steps = [
+      { p: '20%', t: 'Iniciando Motor Prompt Matrix PRO...' },
+      { p: '45%', t: 'Cargando Tema Atom One Dark & Xbox Green...' },
+      { p: '75%', t: 'Inicializando Encriptación AES-256...' },
+      { p: '92%', t: 'Verificando Configuración & Directorio...' },
+      { p: '100%', t: '¡Listo para Trabajar!' }
+    ];
+
+    let current = 0;
+    const interval = setInterval(() => {
+      if (current < steps.length) {
+        fill.style.width = steps[current].p;
+        status.textContent = steps[current].t;
+        current++;
+      } else {
+        clearInterval(interval);
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

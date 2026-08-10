@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --app-bg: #282c34;
+    --app-panel: #21252b;
+    --app-card: #1e2227;
+    --app-border: #353b45;
+    --app-text: #abb2bf;
+    --app-muted: #5c6370;
+    --app-accent: #107C10;
+    --app-bright-accent: #00D757;
+  }
+
+  body {
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+/* Dynamic CSS Theme Variable Utility Classes */
+.theme-app-bg {
+  background-color: var(--app-bg) !important;
+}
+
+.theme-app-panel {
+  background-color: var(--app-panel) !important;
+}
+
+.theme-app-card {
+  background-color: var(--app-card) !important;
+}
+
+.theme-app-border {
+  border-color: var(--app-border) !important;
+}
+
+.theme-app-text {
+  color: var(--app-text) !important;
+}
+
+.theme-app-accent {
+  background-color: var(--app-accent) !important;
+}
+
+.theme-app-accent-text {
+  color: var(--app-accent) !important;
+}
+
+/* Window Drag Region for MacOS Titlebar */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag-region {
+  -webkit-app-region: no-drag;
+}
+
+/* Custom Xbox Green Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--app-panel);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--app-accent);
+  border-radius: 9999px;
+  opacity: 0.7;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--app-bright-accent);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
